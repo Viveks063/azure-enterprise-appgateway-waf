@@ -1,0 +1,16 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.backup
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+.env
+inventory/
+crash.*
+generated.tf

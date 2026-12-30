@@ -1,0 +1,3 @@
+# Security review
+
+WAF Prevention, Microsoft DRS 2.2 and Bot Manager 1.1. Request inspection 128 KB, file upload limit 1 MB. SQLi transaction included rule 942100 and blocking rule 949110 (anomaly score 8). XSS returned 403; detailed XSS rule correlation not verified. Detection-mode requests returned 200; controlled detection log correlation not verified. TLS terminated at gateway, backend HTTP unencrypted. Self-signed certificate is lab-only. SSH password authentication disabled, no public VM IPs. Secure Boot and vTPM disabled. Systemd service used non-root identity, restricted capabilities, filesystem protection and resource limits. No comprehensive penetration test. Custom WAF response observed but not represented in generated Terraform.

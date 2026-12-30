@@ -1,0 +1,3 @@
+# Incident RCA: backend service failure
+
+Controlled stop of VM02 enterprise-backend.service at 19:43:17 UTC, 29 Dec 2026. Five-minute recovery timer scheduled. Gateway reported one healthy backend; ten sampled default-pool requests returned 200 via VM01. After recovery, two healthy hosts and ten successful requests (six VM01, four VM02). Root cause was deliberate service stop, not VM or network failure. Health-based routing mitigated impact for default pool. Exact detection/recovery latency and continuous availability were not measured. Dedicated single-host paths are not highly available. Connection draining configured and new-request routing tested separately; in-flight draining not verified.

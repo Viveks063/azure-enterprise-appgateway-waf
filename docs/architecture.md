@@ -1,0 +1,3 @@
+# Architecture
+
+VNet 10.40.0.0/16: gateway subnet 10.40.1.0/24 and backend subnet 10.40.2.0/24. Backend NSG allows TCP 80 from gateway subnet, denies other inbound traffic. Two private Standard_B2ats_v2 Ubuntu 24.04 VMs at .4 and .5, 30 GiB Standard SSD disks. Python HTTP service runs under dedicated systemd identity. Gateway WAF_v2 zones 1–3, autoscale 0–2, public Standard IP, HTTP/2 enabled. Health probe /health every 10 seconds, timeout 5, threshold 3, expected 200. Backend timeout 20 seconds, draining 30 seconds. Products and orders each have one backend; default pool has both. Log Analytics access and firewall logs use resource-specific tables.
